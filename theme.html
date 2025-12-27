@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Now Playing - Disco</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Titan+One&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        .container {
+            width: 320px;
+            font-family: 'Titan One', sans-serif;
+            padding: 0.7em 0.78em;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .music-body {
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .cover {
+            background: #090503;
+            border-radius: 9999px;
+            box-shadow:
+                0 0 0 0.25em #f4e1bd,
+                0 0 0 0.5em #f18e57,
+                0 0 0 0.75em #ef4747,
+                1.3em 0 2.3em rgba(0, 0, 0, 1);
+            position: relative;
+            z-index: 2;
+            width: 4em;
+            height: 4em;
+            object-fit: cover;
+            animation: spin 20s linear infinite;
+        }
+
+        .info {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            overflow: hidden;
+            justify-content: center;
+            height: 4em;
+            margin-left: -3em;
+            background: #f7f1e5;
+            color: #090503;
+            border-radius: 99999px;
+            padding: 0 1em 0 4.5em;
+            box-shadow:
+                0 0 0 0.25em #f4e1bd,
+                0 0 0 0.5em #f18e57,
+                0 0 0 0.75em #ef4747;
+            text-transform: uppercase;
+            z-index: 1;
+            border: 1px solid #f4e1bd;
+            margin-top: 0.2em;
+            line-height: 1.1;
+        }
+
+        .title {
+            font-size: 1.1em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .artist {
+            font-size: 0.7em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            opacity: 0.7;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="music-body">
+            <img class="cover" id="cover" alt="">
+            <div class="info">
+                <div class="title" id="title"></div>
+                <div class="artist" id="artist"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const cover = document.getElementById('cover');
+        const title = document.getElementById('title');
+        const artist = document.getElementById('artist');
+
+        function updateTrack(data) {
+            if (data.title) {
+                title.textContent = data.title;
+                artist.textContent = data.artist || 'Unknown Artist';
+                if (data.coverUrl) {
+                    cover.src = data.coverUrl;
+                }
+                container.classList.add('visible');
+            }
+        }
+
+        const eventSource = new EventSource('/api/stream');
+
+        eventSource.addEventListener('track', (event) => {
+            const data = JSON.parse(event.data);
+            updateTrack(data);
+        });
+
+        fetch('/api/now-playing')
+            .then(res => res.json())
+            .then(updateTrack)
+            .catch(console.error);
+    </script>
+</body>
+</html>
