@@ -14,13 +14,6 @@ Vintage disco aesthetic with spinning vinyl cover and colorful concentric rings.
 - Uppercase retro typography
 - Pill-shaped info container
 
-## Installation
-
-```bash
-orpheus add @roseratugo/disco
-orpheus use @roseratugo/disco
-```
-
 ## License
 
 MIT
