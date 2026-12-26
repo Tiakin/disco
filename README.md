@@ -1,6 +1,6 @@
 # Disco Theme for Orpheus
 
-A retro disco-style theme for [Orpheus](https://github.com/Collectif-Pixel/orpheus).
+A retro disco-style theme for [Orpheus](https://github.com/Tiakin/orpheus).
 
 ## Preview
 

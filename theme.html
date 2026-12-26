@@ -66,24 +66,37 @@
         opacity: 1;
         transform: none;
       }
-      .cover {
-        background: #090503;
+      .cover-frame {
+        position: relative;
+        z-index: 2;
+        width: 4em;
+        height: 4em;
+        flex-shrink: 0;
+      }
+      .cover-shadow {
+        position: absolute;
+        inset: 0;
         border-radius: 9999px;
         box-shadow:
           0 0 0 0.25em #f4e1bd,
           0 0 0 0.5em #f18e57,
           0 0 0 0.75em #ef4747,
-          1.3em 0 2.3em rgba(0, 0, 0, 1);
+          1.3em 0 2.3em #000;
+        pointer-events: none;
+      }
+      .cover {
+        background: #090503;
+        border-radius: 9999px;
         position: relative;
-        z-index: 2;
+        z-index: 1;
         width: 4em;
         height: 4em;
         object-fit: cover;
         animation: spin 20s linear infinite;
-        flex-shrink: 0;
         background-color: #222;
       }
-      img:not([src]) {
+      img:not([src]),
+      .cover:not([src]) + .cover-shadow {
         visibility: hidden;
       }
       .title {
@@ -177,7 +190,10 @@
     <div class="orpheus-stage" id="stage">
       <div class="container" id="container">
         <div class="music-body">
-          <img class="cover" id="cover" alt="" />
+          <div class="cover-frame">
+            <img class="cover" id="cover" alt="" />
+            <span class="cover-shadow" aria-hidden="true"></span>
+          </div>
           <div class="info">
             <div class="title" id="titleWindow">
               <span class="title-track"
